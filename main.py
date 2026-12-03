@@ -18,6 +18,13 @@ ENTRY = (
 
 MAX_CHARS = 280
 
+# The four facts a grandma must get from the line, checked at runtime:
+# people and their robot helpers build things, enter them in contests,
+# the judging happens out in the open, and the best one wins real money.
+_FACTS = ("build", "contests", "open", "real money")
+for _fact in _FACTS:
+    assert _fact in ENTRY, f"entry must cover: {_fact}"
+
 
 def main():
     assert 1 <= len(ENTRY) <= MAX_CHARS, f"char count {len(ENTRY)}"
